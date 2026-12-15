@@ -1,6 +1,6 @@
 # Waterfall
 
-A Cloudflare Pages arcade with ten original browser games and an optional self-hosted web proxy. No games are embedded or loaded from other websites.
+A Cloudflare Pages arcade with ten original browser games, third-party game embeds, and an optional web proxy.
 
 ## Run locally
 
@@ -18,13 +18,19 @@ Open `http://localhost:8080` and enter PIN `5121`. The PIN and favorites are rem
 
 ## Deploy to Cloudflare Pages
 
-Connect this repository to Cloudflare Pages. Use **None** as the framework preset, `npm run build` as the build command, and `dist` as the build output directory. Set `NODE_VERSION` to `22`. The build downloads and bundles the pinned engine and transport packages. Set the optional `WISP_URL` build variable to your public Wisp URL to prefill it for visitors. This value is public, not a secret. Redeploy after changing it; a previously saved endpoint takes precedence.
+Connect this repository to Cloudflare Pages. Use **None** as the framework preset, `npm run build` as the build command, and `dist` as the build output directory. Set `NODE_VERSION` to `22`. The build downloads and bundles the pinned engine and transport packages. The `functions/` directory is deployed as Pages Functions when using Git integration; uploading only `dist` as a static site will not deploy the Wisp function.
+
+The external games are framed from their respective hosts and are not distributed by this project. They may change, disappear, block embedding, or collect data. Use the original-page link if a host blocks its frame.
 
 ## Web search and proxies
 
-The Web Search page uses Scramjet or UltraViolet with a choice of Libcurl or Epoxy transport: four combinations of **two engines**, not four distinct engines. It needs a separately hosted Wisp backend; Pages cannot run the Node server. Some websites may not work with either engine.
+The Web Search page uses Scramjet or UltraViolet with a choice of Libcurl or Epoxy transport: four combinations of **two engines**, not four distinct engines. The site defaults to its own `/wisp/` Pages Function. This function supports TCP on ports 80 and 443, not UDP, and limits each WebSocket to four simultaneous streams; Cloudflare's own limits also apply. Some websites may not work with either engine.
 
-Deploy this repository to a Node host that supports long-lived WebSocket connections and HTTPS. Run `npm ci --omit=dev` and `npm run start:proxy`, and configure:
+The Pages Wisp function is **disabled by default** to prevent accidentally creating a public proxy. Before enabling it, protect `/wisp/` using Cloudflare Access and configure rate limiting and usage monitoring. An Origin check is not authentication: non-browser clients can forge it. Then set the Pages runtime variable `WISP_ENABLED` to `true` and redeploy. Sign in to Access in the same browser before using the proxy. The PIN is not access control. Cloudflare may charge for usage and its platform blocks certain destination addresses.
+
+Alternatively, set the optional `WISP_URL` build variable to a separately hosted Wisp URL, or enter one on the Web Search page. The build value is public, not a secret; a previously saved endpoint takes precedence.
+
+To use the optional Node backend instead of the Pages Function, deploy this repository to a Node host that supports long-lived WebSocket connections and HTTPS. Run `npm ci --omit=dev` and `npm run start:proxy`, and configure:
 
 - `ALLOWED_ORIGINS`: comma-separated exact Pages origins, for example `https://your-site.pages.dev,https://games.example.com`.
 - `PORT`: the port the host assigns, default `8080`.
@@ -39,7 +45,7 @@ docker build -t waterfall-wisp .
 docker run --rm -p 127.0.0.1:8081:8080 -e ALLOWED_ORIGINS=https://your-site.pages.dev waterfall-wisp
 ```
 
-The container listens on port 8080. Forward `/wisp/` with WebSocket upgrades from your secured HTTPS endpoint to `127.0.0.1:8081`. The site and backend are not deployed automatically by committing this repository; they require your own hosting accounts and configuration.
+The container listens on port 8080. Forward `/wisp/` with WebSocket upgrades from your secured HTTPS endpoint to `127.0.0.1:8081`. Hosting accounts and configuration are required.
 
 **Security:** A browser Origin check is not authentication: non-browser clients can forge it. Do not expose this backend publicly without separately configured authentication, rate limiting, egress filtering, and resource limits at the host or reverse proxy. The server blocks direct IPs, loopback and private addresses, UDP, and ports other than 80 and 443, but these controls are defense in depth, not a guarantee. A proxy can expose users to untrusted sites; do not use it to enter sensitive credentials. The PIN is not access control.
 

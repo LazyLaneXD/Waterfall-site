@@ -1,8 +1,10 @@
-import { games, startGame } from './games.js';
+import { games as localGames, startGame } from './games.js';
+import { embeddedGames } from './embedded-games.js';
 import { browse } from './proxy-client.js';
 import { wispUrl } from './config.js';
 
 const $ = (selector) => document.querySelector(selector);
+const games = [...embeddedGames, ...localGames];
 const gate = $('#gate');
 const app = $('#app');
 const storage = {
@@ -53,6 +55,7 @@ function card(game) {
 
 function render() {
   $('#featured-grid').innerHTML = games.slice(0, 4).map(card).join('');
+  $('#nav-count').textContent = games.length;
   const favoritePage = location.hash === '#favorites';
   const search = $('#game-search').value.trim().toLowerCase();
   const filtered = games.filter((game) => (!favoritePage || favorites.includes(game.id))
@@ -108,6 +111,17 @@ document.addEventListener('click', (event) => {
 
 function restart() {
   if (stopGame) stopGame();
+  stopGame = null;
+  const external = Boolean(currentGame.url);
+  $('#local-game').hidden = external;
+  $('#external-game').hidden = !external;
+  if (external) {
+    $('#game-score').textContent = '';
+    $('#external-frame').src = currentGame.url;
+    $('#external-link').href = currentGame.url;
+    return;
+  }
+  $('#external-frame').src = 'about:blank';
   stopGame = startGame(currentGame.id, $('#game-canvas'), $('#game-score'));
 }
 $('#restart-game').addEventListener('click', restart);
@@ -115,11 +129,13 @@ $('#close-game').addEventListener('click', () => $('#game-dialog').close());
 $('#game-dialog').addEventListener('close', () => {
   if (stopGame) stopGame();
   stopGame = null;
+  $('#external-frame').src = 'about:blank';
 });
 document.querySelectorAll('.touch-controls button').forEach((button) => {
   button.addEventListener('click', () => document.dispatchEvent(new KeyboardEvent('keydown', { key: button.dataset.key, bubbles: true })));
 });
-$('#proxy-endpoint').value = storage.get('waterfall-proxy-endpoint', '') || wispUrl;
+const sameOriginWisp = `${location.protocol === 'https:' ? 'wss:' : 'ws:'}//${location.host}/wisp/`;
+$('#proxy-endpoint').value = storage.get('waterfall-proxy-endpoint', '') || wispUrl || sameOriginWisp;
 $('#proxy-provider').value = storage.get('waterfall-proxy-provider', 'scramjet-libcurl');
 $('#browser-form').addEventListener('submit', async (event) => {
   event.preventDefault();

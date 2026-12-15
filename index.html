@@ -14,7 +14,7 @@
   <section id="gate" class="gate" aria-labelledby="gate-title">
     <div class="gate-shape shape-one"></div><div class="gate-shape shape-two"></div><div class="gate-shape shape-three"></div>
     <main class="gate-content">
-      <div class="gate-mark"><span>✦</span> PLAY<span class="gate-mark-dot">.</span>TIME</div>
+      <div class="gate-mark"><span>✦</span> WATERFALL<span class="gate-mark-dot">.</span></div>
       <p class="gate-eyebrow">READY WHEN YOU ARE</p>
       <h1 id="gate-title">Let's play.</h1>
       <p class="gate-subtitle">Enter your game PIN to join the fun.</p>
@@ -64,7 +64,7 @@
         <section id="browser-section" hidden>
           <div class="breadcrumb"><span>YOUR SPACE</span> <b>/</b> WEB SEARCH</div>
           <div class="section-header library-header"><div><p class="overline"><span>✦</span> BEYOND THE ARCADE</p><h1>Explore the web<span>.</span></h1><p>Find what you're looking for, then come back and play.</p></div></div>
-          <div class="browser-card"><div class="browser-icon">◎</div><h2>Where to next?</h2><p>Search the web or enter a website address.</p><form id="browser-form" class="proxy-form"><label for="proxy-provider">Engine and transport</label><select id="proxy-provider"><option value="scramjet-libcurl">Scramjet + Libcurl</option><option value="scramjet-epoxy">Scramjet + Epoxy</option><option value="uv-libcurl">Ultraviolet + Libcurl</option><option value="uv-epoxy">Ultraviolet + Epoxy</option></select><label for="proxy-endpoint">Wisp backend URL</label><input id="proxy-endpoint" placeholder="wss://your-proxy.example.com/wisp/" type="url" required><div class="browser-form"><label class="sr-only" for="browser-input">Search or enter an address</label><input id="browser-input" placeholder="Search the web or enter a URL" required><button type="submit">Go ↗</button></div></form><p id="proxy-error" class="browser-notice" role="status">A separately hosted Wisp backend is required. Set its URL above before browsing.</p><iframe id="proxy-frame" title="Proxied website" hidden></iframe></div>
+          <div class="browser-card"><div class="browser-icon">◎</div><h2>Where to next?</h2><p>Search the web or enter a website address.</p><form id="browser-form" class="proxy-form"><label for="proxy-provider">Engine and transport</label><select id="proxy-provider"><option value="scramjet-libcurl">Scramjet + Libcurl</option><option value="scramjet-epoxy">Scramjet + Epoxy</option><option value="uv-libcurl">Ultraviolet + Libcurl</option><option value="uv-epoxy">Ultraviolet + Epoxy</option></select><label for="proxy-endpoint">Wisp backend URL</label><input id="proxy-endpoint" placeholder="wss://your-proxy.example.com/wisp/" type="url" required><div class="browser-form"><label class="sr-only" for="browser-input">Search or enter an address</label><input id="browser-input" placeholder="Search the web or enter a URL" required><button type="submit">Go ↗</button></div></form><p id="proxy-error" class="browser-notice" role="status">The Pages Wisp endpoint must be secured and enabled before browsing. You can also use your own backend.</p><iframe id="proxy-frame" title="Proxied website" hidden></iframe></div>
         </section>
         <footer class="content-footer"><span>◈ &nbsp; WATERFALL © 2026</span><span>MADE FOR YOUR BREAKS, BIG AND SMALL. &nbsp; ✦</span></footer>
       </div>
@@ -73,9 +73,10 @@
   </div>
   <dialog id="game-dialog" aria-labelledby="game-title">
     <div class="dialog-header"><div><span class="overline">✦ &nbsp; NOW PLAYING</span><h2 id="game-title"></h2></div><button id="close-game" class="icon-button" aria-label="Close game">×</button></div>
-    <p id="game-instructions" class="game-instructions"></p><div class="canvas-wrap"><canvas id="game-canvas" width="600" height="420" aria-label="Game area"></canvas></div>
+    <p id="game-instructions" class="game-instructions"></p><div id="local-game"><div class="canvas-wrap"><canvas id="game-canvas" width="600" height="420" aria-label="Game area"></canvas></div>
+    <div class="touch-controls" aria-label="Game controls"><button data-key="ArrowLeft" aria-label="Left">←</button><button data-key="ArrowUp" aria-label="Up">↑</button><button data-key="ArrowDown" aria-label="Down">↓</button><button data-key="ArrowRight" aria-label="Right">→</button><button data-key=" " aria-label="Action">ACTION</button></div></div>
+    <div id="external-game" hidden><iframe id="external-frame" title="External game" src="about:blank" sandbox="allow-scripts allow-same-origin allow-forms allow-popups allow-pointer-lock" referrerpolicy="no-referrer" allowfullscreen></iframe><p class="game-instructions">The game host controls availability and may block embedding. <a id="external-link" target="_blank" rel="noopener noreferrer">Open original page ↗</a></p></div>
     <div class="game-toolbar"><span id="game-score" aria-live="polite"></span><button id="restart-game" class="outline-button">↻ &nbsp; Restart</button></div>
-    <div class="touch-controls" aria-label="Game controls"><button data-key="ArrowLeft" aria-label="Left">←</button><button data-key="ArrowUp" aria-label="Up">↑</button><button data-key="ArrowDown" aria-label="Down">↓</button><button data-key="ArrowRight" aria-label="Right">→</button><button data-key=" " aria-label="Action">ACTION</button></div>
   </dialog>
 </body>
 </html>

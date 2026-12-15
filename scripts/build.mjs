@@ -9,7 +9,7 @@ import { validateWispUrl } from '../wisp-url.js';
 const wispUrl = process.env.WISP_URL ? validateWispUrl(process.env.WISP_URL) : '';
 await rm('dist', { recursive: true, force: true });
 await mkdir('dist', { recursive: true });
-for (const file of ['index.html', 'style.css', 'app.js', 'games.js', 'proxy-client.js', 'proxy-sw.js', 'uv.config.js', 'wisp-url.js']) {
+for (const file of ['index.html', 'style.css', 'app.js', 'games.js', 'embedded-games.js', 'proxy-client.js', 'proxy-sw.js', 'uv.config.js', 'wisp-url.js']) {
   await cp(file, `dist/${file}`);
 }
 await writeFile('dist/config.js', `export const wispUrl = ${JSON.stringify(wispUrl)};\n`);

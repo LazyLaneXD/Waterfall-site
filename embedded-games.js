@@ -1,0 +1,22 @@
+export const embeddedGames = [
+  ['bee-swarm', 'Bee Swarm', 'https://iamh1m2.github.io/HTML/beeswarm.html'],
+  ['bitlife', 'BitLife', 'https://bitv1.github.io/'],
+  ['geometry-dash', 'Geometry Dash', 'https://web-dashers.github.io/'],
+  ['red-ball', 'Red Ball', 'https://redball4-vercel.vercel.app/1/index.html'],
+  ['among-us', 'Among Us', 'https://nb-ga.github.io/games-site/projects/among-us/index.html'],
+  ['drift-boss', 'Drift Boss', 'https://nb-ga.github.io/games-site/projects/drift-boss/index.html'],
+  ['paper-io', 'Paper.io 2', 'https://nb-ga.github.io/games-site/projects/paperio2/index.html'],
+  ['retro-bowl', 'Retro Bowl', 'https://nb-ga.github.io/games-site/projects/retro-bowl/index.html'],
+  ['fnaf', 'FNAF', 'https://fnafbooterfungamesgg.univer.se/'],
+  ['sandtrix', 'SandTetris', 'https://browlu27.github.io/gamessite.github.io/projects/sandtrix/index.html'],
+  ['save-doge', 'Save the Doge', 'https://browlu27.github.io/gamessite.github.io/projects/save-the-doge/index.html'],
+  ['stickman-hook', 'Stickman Hook', 'https://browlu27.github.io/gamessite.github.io/projects/stickman-hook/index.html'],
+  ['basketball-stars', 'Basketball Stars', 'https://gibbat2.github.io/Games/games/basketballstars/'],
+  ['crossy-road', 'Crossy Road', 'https://gibbat2.github.io/Games/games/crossyroad/'],
+].map(([id, name, url], index) => ({
+  id, name, url, category: 'External', number: String(index + 11).padStart(2, '0'),
+  color: ['#b7ea70', '#b7a5f2', '#f1a793', '#8dcddd'][index % 4],
+  symbol: ['✳', '✦', '◎', '↗'][index % 4],
+  description: 'Hosted by a third-party website.',
+  instructions: 'This game is hosted by a third party. If it does not load, open the original page.',
+}));

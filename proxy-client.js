@@ -17,6 +17,12 @@ function loadScript(src) {
 export async function browse({ url, provider, endpoint, iframe }) {
   if (!navigator.serviceWorker) throw new Error('Proxy browsing requires HTTPS and service worker support.');
   const wisp = validateWispUrl(endpoint);
+  const wispHttp = new URL(wisp);
+  wispHttp.protocol = wispHttp.protocol === 'wss:' ? 'https:' : 'http:';
+  if (wispHttp.origin === location.origin) {
+    const health = await fetch(wispHttp);
+    if (!health.ok || await health.text() !== 'Wisp is enabled') throw new Error(`Same-origin Wisp is unavailable (${health.status}). Enable the Pages Function in your Cloudflare settings.`);
+  }
   if (!['scramjet-libcurl', 'scramjet-epoxy', 'uv-libcurl', 'uv-epoxy'].includes(provider)) throw new Error('Unknown proxy option.');
   if (!connection) {
     await loadScript('/baremux/index.js');
