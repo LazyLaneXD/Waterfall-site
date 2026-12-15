@@ -20,6 +20,8 @@ Open `http://localhost:8080` and enter PIN `5121`. The PIN and favorites are rem
 
 Connect this repository to Cloudflare Pages. Use **None** as the framework preset, `npm run build` as the build command, and `dist` as the build output directory. Set `NODE_VERSION` to `22`. The build downloads and bundles the pinned engine and transport packages. The `functions/` directory is deployed as Pages Functions when using Git integration; uploading only `dist` as a static site will not deploy the Wisp function.
 
+If the build log says `Executing user deploy command: npx wrangler deploy`, the repository is connected to **Workers Builds**, not Pages. In **Workers & Pages**, create a **Pages** project using Git integration and connect this repository. Configure the build command and output directory above; Pages publishes the build automatically and does not need a separate deploy command. A Workers deploy will not deploy the Pages Functions.
+
 The external games are framed from their respective hosts and are not distributed by this project. They may change, disappear, block embedding, or collect data. Use the original-page link if a host blocks its frame.
 
 ## Web search and proxies
