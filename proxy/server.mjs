@@ -22,4 +22,5 @@ server.on('upgrade', (req, socket, head) => {
   }
   wisp.routeRequest(req, socket, head);
 });
-server.listen(port, '0.0.0.0', () => console.log(`Wisp listening on ${port}`));
+const host = process.env.HOST || '127.0.0.1';
+server.listen(port, host, () => console.log(`Wisp listening on ${host}:${port}`));

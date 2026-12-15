@@ -1,3 +1,5 @@
+import { validateWispUrl } from './wisp-url.js';
+
 let controller;
 let connection;
 let frame;
@@ -14,12 +16,7 @@ function loadScript(src) {
 
 export async function browse({ url, provider, endpoint, iframe }) {
   if (!navigator.serviceWorker) throw new Error('Proxy browsing requires HTTPS and service worker support.');
-  let wisp;
-  try { wisp = new URL(endpoint); } catch { throw new Error('Enter a valid Wisp WebSocket URL.'); }
-  if (!['wss:', 'ws:'].includes(wisp.protocol) || wisp.pathname !== '/wisp/' || wisp.search || wisp.hash || wisp.username || wisp.password) {
-    throw new Error('Use a Wisp URL such as wss://proxy.example.com/wisp/.');
-  }
-  if (wisp.protocol !== 'wss:' && !['localhost', '127.0.0.1'].includes(wisp.hostname)) throw new Error('Remote Wisp endpoints must use wss://.');
+  const wisp = validateWispUrl(endpoint);
   if (!['scramjet-libcurl', 'scramjet-epoxy', 'uv-libcurl', 'uv-epoxy'].includes(provider)) throw new Error('Unknown proxy option.');
   if (!connection) {
     await loadScript('/baremux/index.js');
@@ -38,7 +35,7 @@ export async function browse({ url, provider, endpoint, iframe }) {
   await navigator.serviceWorker.register('/proxy-sw.js', { scope: '/' });
   await navigator.serviceWorker.ready;
   const transport = provider.endsWith('epoxy') ? 'epoxy' : 'libcurl';
-  await connection.setTransport(`/${transport}/index.mjs`, [transport === 'epoxy' ? { wisp: wisp.href } : { websocket: wisp.href }]);
+  await connection.setTransport(`/${transport}/index.mjs`, [transport === 'epoxy' ? { wisp } : { websocket: wisp }]);
   if (provider.startsWith('scramjet')) {
     if (!frame) {
       frame = controller.createFrame();

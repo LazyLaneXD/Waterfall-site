@@ -1,5 +1,6 @@
 import { games, startGame } from './games.js';
 import { browse } from './proxy-client.js';
+import { wispUrl } from './config.js';
 
 const $ = (selector) => document.querySelector(selector);
 const gate = $('#gate');
@@ -118,7 +119,7 @@ $('#game-dialog').addEventListener('close', () => {
 document.querySelectorAll('.touch-controls button').forEach((button) => {
   button.addEventListener('click', () => document.dispatchEvent(new KeyboardEvent('keydown', { key: button.dataset.key, bubbles: true })));
 });
-$('#proxy-endpoint').value = storage.get('waterfall-proxy-endpoint', '');
+$('#proxy-endpoint').value = storage.get('waterfall-proxy-endpoint', '') || wispUrl;
 $('#proxy-provider').value = storage.get('waterfall-proxy-provider', 'scramjet-libcurl');
 $('#browser-form').addEventListener('submit', async (event) => {
   event.preventDefault();
