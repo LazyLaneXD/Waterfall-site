@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#090d18">
+  <meta name="description" content="Waterfall is a little arcade for your next break.">
+  <title>Waterfall — your break, unlocked</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23c8f76a'/%3E%3Cpath d='M32 9 54 32 32 55 10 32Z M32 19 20 32 32 45 44 32Z' fill='%23101916' fill-rule='evenodd'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="style.css">
+  <script type="module" src="app.js"></script>
+</head>
+<body>
+  <section id="gate" class="gate" aria-labelledby="gate-title">
+    <div class="gate-shape shape-one"></div><div class="gate-shape shape-two"></div><div class="gate-shape shape-three"></div>
+    <main class="gate-content">
+      <div class="gate-mark"><span>✦</span> PLAY<span class="gate-mark-dot">.</span>TIME</div>
+      <p class="gate-eyebrow">READY WHEN YOU ARE</p>
+      <h1 id="gate-title">Let's play.</h1>
+      <p class="gate-subtitle">Enter your game PIN to join the fun.</p>
+      <form id="gate-form" class="gate-card">
+        <label class="sr-only" for="pin">Game PIN</label>
+        <input id="pin" inputmode="numeric" autocomplete="off" maxlength="4" placeholder="Game PIN" required>
+        <button type="submit">Enter <span>→</span></button>
+        <p id="gate-message" role="status" aria-live="polite"></p>
+      </form>
+      <p class="gate-footer">A little fun is always a good idea <span>✳</span></p>
+    </main>
+  </section>
+
+  <div id="app" class="app" hidden>
+    <aside class="sidebar">
+      <a class="brand" href="#home" aria-label="Waterfall home"><span class="brand-icon">◈</span><span>waterfall<span class="brand-period">.</span><small>YOUR BREAK, UPGRADED</small></span></a>
+      <p class="nav-label">YOUR SPACE</p>
+      <nav class="navigation" aria-label="Main navigation">
+        <a href="#home" class="nav-link active" data-page="home"><span>▦</span> Discover <i>↗</i></a>
+        <a href="#games" class="nav-link" data-page="games"><span>◫</span> All games <i id="nav-count">10</i></a>
+        <a href="#favorites" class="nav-link" data-page="favorites"><span>♡</span> Favorites</a>
+        <a href="#browser" class="nav-link" data-page="browser"><span>◎</span> Web search</a>
+      </nav>
+      <div class="side-bottom"><div class="side-art">✳</div><strong>Take a breather.</strong><p>Big brain needs a little break sometimes.</p><span>MADE FOR THE IN-BETWEEN ✦</span></div>
+      <div class="sidebar-footer"><span class="status-dot"></span> SYSTEMS ONLINE <span>V 1.0</span></div>
+    </aside>
+    <main class="main">
+      <header class="topbar"><div class="mobile-brand"><span>◈</span> waterfall.</div><div class="top-status"><span class="status-dot"></span> YOUR LITTLE CORNER OF THE INTERNET</div><button id="reset-gate" class="text-button" type="button">Lock site <span>↗</span></button></header>
+      <div class="content">
+        <section id="home-section">
+          <div class="breadcrumb"><span>YOUR SPACE</span> <b>/</b> DISCOVER</div>
+          <div class="hero">
+            <div class="hero-grid"></div>
+            <div class="hero-copy"><div class="pill"><span class="status-dot"></span> YOUR BREAK STARTS HERE</div><h1>Less scrolling.<br><em>More playing.</em></h1><p>A little corner of the internet for big fun.<br>Pick a game, take a breath, make a moment.</p><a href="#games" class="primary-button">Explore games <span>↗</span></a><span class="hero-note">NO DOWNLOADS. JUST VIBES.</span></div>
+            <div class="hero-visual" aria-hidden="true"><div class="orbit orbit-one"></div><div class="orbit orbit-two"></div><div class="hero-disc"><span>✳</span></div><div class="floating-tag tag-one">✦ &nbsp; PLAY MODE: ON</div><div class="floating-tag tag-two">GOOD TIMES<br><b>LOADING... ↗</b></div><div class="hero-sparkle">✧</div><div class="hero-index">01 / 04</div></div>
+          </div>
+          <div class="ticker"><span>✳</span> YOUR NEXT FAVORITE GAME IS HERE <span>✳</span> TAKE A BREAK, YOU EARNED IT <span>✳</span> GOOD GAMES. GOOD VIBES. <span>✳</span></div>
+          <div class="section-header"><div><p class="overline"><span>✦</span> THE GOOD STUFF</p><h2>Pick your next obsession<span>.</span></h2><p>Little games, big main-character energy.</p></div><a href="#games" class="outline-button">View all games <span>↗</span></a></div>
+          <div id="featured-grid" class="game-grid"></div>
+        </section>
+        <section id="library-section" hidden>
+          <div class="breadcrumb"><span>YOUR SPACE</span> <b>/</b> <span id="library-crumb">ALL GAMES</span></div>
+          <div class="section-header library-header"><div><p class="overline"><span>✦</span> THE ARCADE</p><h1 id="library-title">All games<span>.</span></h1><p id="library-description">Find your next favorite way to take five.</p></div></div>
+          <div class="filters"><label class="search-wrap"><span>⌕</span><input id="game-search" type="search" placeholder="Search games..." aria-label="Search games"></label><div id="category-filters" class="category-filters" aria-label="Filter games"></div></div>
+          <p id="results-count" class="results-count"></p><div id="library-grid" class="game-grid"></div><p id="empty-state" class="empty-state" hidden>No games found. Try another search or add some favorites. ✳</p>
+        </section>
+        <section id="browser-section" hidden>
+          <div class="breadcrumb"><span>YOUR SPACE</span> <b>/</b> WEB SEARCH</div>
+          <div class="section-header library-header"><div><p class="overline"><span>✦</span> BEYOND THE ARCADE</p><h1>Explore the web<span>.</span></h1><p>Find what you're looking for, then come back and play.</p></div></div>
+          <div class="browser-card"><div class="browser-icon">◎</div><h2>Where to next?</h2><p>Search the web or enter a website address.</p><form id="browser-form" class="browser-form"><label class="sr-only" for="browser-input">Search or enter an address</label><input id="browser-input" placeholder="Search the web or enter a URL" required><button type="submit">Go ↗</button></form><p class="browser-notice"><strong>Heads up:</strong> This opens the web directly in a new tab. Proxy providers are not installed; a working proxy needs a separately hosted backend.</p></div>
+        </section>
+        <footer class="content-footer"><span>◈ &nbsp; WATERFALL © 2026</span><span>MADE FOR YOUR BREAKS, BIG AND SMALL. &nbsp; ✦</span></footer>
+      </div>
+    </main>
+    <nav class="mobile-nav" aria-label="Mobile navigation"><a href="#home" data-page="home">▦<span>Discover</span></a><a href="#games" data-page="games">◫<span>Games</span></a><a href="#favorites" data-page="favorites">♡<span>Saved</span></a><a href="#browser" data-page="browser">◎<span>Search</span></a></nav>
+  </div>
+  <dialog id="game-dialog" aria-labelledby="game-title">
+    <div class="dialog-header"><div><span class="overline">✦ &nbsp; NOW PLAYING</span><h2 id="game-title"></h2></div><button id="close-game" class="icon-button" aria-label="Close game">×</button></div>
+    <p id="game-instructions" class="game-instructions"></p><div class="canvas-wrap"><canvas id="game-canvas" width="600" height="420" aria-label="Game area"></canvas></div>
+    <div class="game-toolbar"><span id="game-score" aria-live="polite"></span><button id="restart-game" class="outline-button">↻ &nbsp; Restart</button></div>
+    <div class="touch-controls" aria-label="Game controls"><button data-key="ArrowLeft" aria-label="Left">←</button><button data-key="ArrowUp" aria-label="Up">↑</button><button data-key="ArrowDown" aria-label="Down">↓</button><button data-key="ArrowRight" aria-label="Right">→</button><button data-key=" " aria-label="Action">ACTION</button></div>
+  </dialog>
+</body>
+</html>
