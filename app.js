@@ -1,4 +1,5 @@
 import { games, startGame } from './games.js';
+import { browse } from './proxy-client.js';
 
 const $ = (selector) => document.querySelector(selector);
 const gate = $('#gate');
@@ -117,7 +118,9 @@ $('#game-dialog').addEventListener('close', () => {
 document.querySelectorAll('.touch-controls button').forEach((button) => {
   button.addEventListener('click', () => document.dispatchEvent(new KeyboardEvent('keydown', { key: button.dataset.key, bubbles: true })));
 });
-$('#browser-form').addEventListener('submit', (event) => {
+$('#proxy-endpoint').value = storage.get('waterfall-proxy-endpoint', '');
+$('#proxy-provider').value = storage.get('waterfall-proxy-provider', 'scramjet-libcurl');
+$('#browser-form').addEventListener('submit', async (event) => {
   event.preventDefault();
   const value = $('#browser-input').value.trim();
   if (!value) return;
@@ -125,13 +128,28 @@ $('#browser-form').addEventListener('submit', (event) => {
   if (/^https?:\/\//i.test(value)) {
     try { url = new URL(value); } catch { $('#browser-input').setCustomValidity('Enter a valid web address.'); $('#browser-input').reportValidity(); return; }
   } else if (/^[\w-]+(?:\.[\w-]+)+(?:[/:?#]\S*)?$/i.test(value)) {
-    url = new URL(`https://${value}`);
+    try { url = new URL(`https://${value}`); } catch { $('#browser-input').setCustomValidity('Enter a valid web address.'); $('#browser-input').reportValidity(); return; }
   } else {
     url = new URL('https://www.google.com/search');
     url.searchParams.set('q', value);
   }
   if (!['http:', 'https:'].includes(url.protocol)) return;
-  window.open(url.href, '_blank', 'noopener,noreferrer');
+  const endpoint = $('#proxy-endpoint').value.trim();
+  const provider = $('#proxy-provider').value;
+  const button = $('#browser-form button');
+  button.disabled = true;
+  $('#proxy-error').textContent = 'Connecting to the proxy…';
+  try {
+    await browse({ url: url.href, provider, endpoint, iframe: $('#proxy-frame') });
+    $('#proxy-frame').hidden = false;
+    $('#proxy-error').textContent = 'Opening site through the proxy. Some websites may not support proxy browsing.';
+    storage.set('waterfall-proxy-endpoint', endpoint);
+    storage.set('waterfall-proxy-provider', provider);
+  } catch (error) {
+    $('#proxy-error').textContent = `Proxy error: ${error.message}`;
+  } finally {
+    button.disabled = false;
+  }
 });
 $('#browser-input').addEventListener('input', () => $('#browser-input').setCustomValidity(''));
 render();
